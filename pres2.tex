@@ -20,5 +20,62 @@
     \tableofcontents
 \end{frame}
 
+
+\begin{frame}{Detector-level fit}
+    \begin{itemize}
+        \item Simulate EFT effects and run through detector simulation/reconstruction to get detector-level predictions.
+        \item Simple as long as bins are statistically independent, as it propogates effects of EFT operators affecting multiple processes.
+        \item Needs full rerun of detector simulation for any change in theory prediction.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{ML in Detector-level fit}
+    \begin{itemize}
+        \item Can use ML to suppress bin migrations via improved jet-parton assignment (SPANet) or improved missing neutrino momentum reconstruction ($\nu$-Flows).
+        \item 
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Unfolding}
+    \begin{itemize}
+        \item Undo detector effects to return to particle/parton level and compare with theory predictions.
+        \item Simple to reinterpret theory predictions as unfolded distributions contain no detector effects. 
+        \item Need to subtract background contribution for data - hard to separate out background in data, as some EFT coefficients impact both.
+        \item Allows access to theory parameters such as top quark mass.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{ML in Unfolding}
+    \begin{itemize}
+        \item Can think of observations as a convolution of truth distribution with detector response function - unfolding is trying to reverse this, i.e. find the deconvolution. 
+        \item Traditional methods based on matrix inversion require binning, which allows only a limited number of observables to be unfolded simultaneously.
+        \item ML methods can be used for unbinned unfolding. Two main iterative approaches:
+        \begin{itemize}
+            \item Discriminative: trains classifier to distinguish samples and uses classifier output to estimate likelihood ratio between them (Omnifold).
+            \item Generative: trains model to learn probability distribution of truth-level data given reconstructed event.
+        \end{itemize}
+        \item Iterative methods are computationally expensive as the rate of convergence may be slow. 
+        \item Non-iterative methods can eliminate the need for iteration (AUSSIE), replaces iterative loop with a single pass to solve for the truth-level distribution. 
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Object-based vs process-based approach}
+    Only differ in definition of signal regions. 
+    \begin{block}{Object-based}
+        \begin{itemize}
+            \item Signal regions are cut purely on simple properties and counts, e.g. number of leptons, number of jets, number of b-jets, etc.
+            \item Simpler to implement as makes no attempt at separating out processes.
+            \item Each region is a mixture of processes.
+        \end{itemize}
+    \end{block}
+    \begin{block}{Process-based}
+        \begin{itemize}
+            \item Combines event selections and classifiers from the single process measurements into one fit.
+            \item Creates orthogonal signal regions that target each process.
+            \item Better separation between processes, but more complex to implement.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
 \end{document}
 
