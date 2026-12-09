@@ -5,7 +5,7 @@
 \usepackage{siunitx}
 \usepackage{xcolor}
 
-\title{Top stuff}
+\title{Top+X SMEFT Analysis Strategies}
 \author{Abigail McIntosh}
 \institute{University of Sussex}
 \date{\today}
@@ -20,45 +20,75 @@
     \tableofcontents
 \end{frame}
 
+\section{Detector-Level Fit vs Unfolding}
 
-\begin{frame}{Detector-level fit}
+\subsection{Detector-Level Fit}
+\begin{frame}{Detector-Level Fit}
     \begin{itemize}
         \item Simulate EFT effects and run through detector simulation/reconstruction to get detector-level predictions.
-        \item Simple as long as bins are statistically independent, as it propogates effects of EFT operators affecting multiple processes.
+        \item Simple as long as bins are statistically independent, as it propagates effects of EFT operators affecting multiple processes.
         \item Needs full rerun of detector simulation for any change in theory prediction.
     \end{itemize}
+    {\tiny \color{gray} ATLAS Collaboration \href{https://cds.cern.ch/record/2872789/}{[ATL-PHYS-PUB-2023-030]}}
+    {\tiny \color{gray} ATLAS Collaboration, \textbf{Submitted to JHEP} \href{https://arxiv.org/abs/2611.16347v1}{[arXiv:2611.16347]}}
 \end{frame}
 
-\begin{frame}{ML in Detector-level fit}
+\subsubsection{ML in Detector-Level Fit}
+\begin{frame}{ML in Detector-Level Fit}
     \begin{itemize}
         \item Can use ML to suppress bin migrations via improved jet-parton assignment (SPANet) or improved missing neutrino momentum reconstruction ($\nu$-Flows).
-        \item 
+        \item Can integrate unbinned observables using ML into SMEFT fits, avoiding the loss of information from binning. 
     \end{itemize}
+    {\tiny \color{gray} Ambrosio et al., \textbf{\href{https://doi.org/10.1007/JHEP03(2023)033}{JHEP 03 (2023) 033}} \href{https://arxiv.org/abs/2211.02058v2}{[arXiv:2211.02058]}} \\
+    {\tiny \color{gray} Shmakov et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.12.5.178}{SciPost Phys. 12 (2022) 178}} \href{https://arxiv.org/abs/2106.03898v4}{[arXiv:2106.03898]}} \\
+     {\tiny \color{gray} Leigh et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.14.6.159}{SciPost Phys. 14 (2023) 159}} \href{https://arxiv.org/abs/2207.00664v7}{[arXiv:2207.00664]}} \\
 \end{frame}
 
+\subsection{Unfolding}
 \begin{frame}{Unfolding}
     \begin{itemize}
-        \item Undo detector effects to return to particle/parton level and compare with theory predictions.
+        \item Undo detector effects to return to particle/parton level and compare with theory predictions. Effectively deconvolves detector response from observed data.
         \item Simple to reinterpret theory predictions as unfolded distributions contain no detector effects. 
-        \item Need to subtract background contribution for data - hard to separate out background in data, as some EFT coefficients impact both.
+        \item Need to subtract background contribution from data - hard to separate out background in data, as some EFT coefficients impact both.
+        \item Traditional matrix inversion methods require binning, allowing only a limited number of observables to be unfolded simultaneously, and can also amplify statistical fluctuations.
+        \begin{itemize}
+            \item Regularisation methods can reduce these, but introduce a bias.
+        \end{itemize}
         \item Allows access to theory parameters such as top quark mass.
     \end{itemize}
+    {\tiny \color{gray} Favaro et al., \textbf{\href{https://doi.org/10.21468/SciPostPhysCore.8.3.053}{SciPost Phys. Core 8, 053 (2025)}} \href{https://arxiv.org/abs/2501.12363v3}{[arXiv:2501.12363]}}
 \end{frame}
 
+\subsubsection{Profile Likelihood Unfolding}
+\begin{frame}{Profile Likelihood Unfolding}
+    \begin{itemize}
+        \item Unfolding is done with a binned maximum likelihood fit to find the best-fit values of differential cross-section in each truth-level bin.
+        \item The yield in each truth-level bin is a free parameter in the fit.
+        \item Background contributions don't need to be removed from the data, as they are fitted simultaneously with the signal.
+        \item Helps constrain systematic uncertainties and allows combination of multiple channels.
+    \end{itemize}
+    {\tiny \color{gray} M. Pinamonti for ATLAS, Quantum Observables for Collider Physics 2023 \textbf{\href{https://agenda.infn.it/event/34555/contributions/212423/}{(Indico)}}}
+
+\end{frame}
+
+\subsubsection{ML in Unfolding}
 \begin{frame}{ML in Unfolding}
     \begin{itemize}
-        \item Can think of observations as a convolution of truth distribution with detector response function - unfolding is trying to reverse this, i.e. find the deconvolution. 
-        \item Traditional methods based on matrix inversion require binning, which allows only a limited number of observables to be unfolded simultaneously.
-        \item ML methods can be used for unbinned unfolding. Two main iterative approaches:
+        \item ML methods can be used for unbinned unfolding. Two main approaches:
         \begin{itemize}
-            \item Discriminative: trains classifier to distinguish samples and uses classifier output to estimate likelihood ratio between them (Omnifold).
+            \item Discriminative: trains classifier to distinguish samples and uses classifier output to estimate likelihood ratio between them (OmniFold).
             \item Generative: trains model to learn probability distribution of truth-level data given reconstructed event.
         \end{itemize}
-        \item Iterative methods are computationally expensive as the rate of convergence may be slow. 
+        \item Iterative methods reduce dependence on prior MC distribution, but can be computationally expensive and slow to converge.
         \item Non-iterative methods can eliminate the need for iteration (AUSSIE), replaces iterative loop with a single pass to solve for the truth-level distribution. 
     \end{itemize}
+    {\tiny \color{gray} Andreassen et al., \textbf{\href{https://doi.org/10.1103/PhysRevLett.124.182001}{Phys. Rev. Lett. 124, 182001 (2020)}} \href{https://arxiv.org/abs/1911.09107v2}{[arXiv:1911.09107]}} \\
+    {\tiny \color{gray} Ore et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.21.3.055}{SciPost Phys. 21, 055 (2026)}} \href{https://arxiv.org/abs/2602.24282v2}{[arXiv:2602.24282]}}
 \end{frame}
 
+
+
+\section{Object- and Process-based Approaches}
 \begin{frame}{Object-based vs process-based approach}
     Only differ in definition of signal regions. 
     \begin{block}{Object-based}
@@ -75,6 +105,7 @@
             \item Better separation between processes, but more complex to implement.
         \end{itemize}
     \end{block}
+    {\tiny \color{gray} ATLAS Collaboration, \textbf{Submitted to JHEP} \href{https://arxiv.org/abs/2611.16347v1}{[arXiv:2611.16347]}}
 \end{frame}
 
 \end{document}
