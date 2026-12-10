@@ -1,11 +1,12 @@
 \documentclass{beamer}
 \usetheme{Boadilla}
+\setbeamertemplate{caption}[numbered]
 
 \usepackage{subcaption}
 \usepackage{siunitx}
 \usepackage{xcolor}
 
-\title{Top+X SMEFT Analysis Strategies}
+\title{Top+$X$ SMEFT Analysis Strategies}
 \author{Abigail McIntosh}
 \institute{University of Sussex}
 \date{\today}
@@ -29,7 +30,7 @@
         \item Simple as long as bins are statistically independent, as it propagates effects of EFT operators affecting multiple processes.
         \item Needs full rerun of detector simulation for any change in theory prediction.
     \end{itemize}
-    {\tiny \color{gray} ATLAS Collaboration \href{https://cds.cern.ch/record/2872789/}{[ATL-PHYS-PUB-2023-030]}}
+    {\tiny \color{gray} ATLAS Collaboration \href{https://cds.cern.ch/record/2872789/}{[ATL-PHYS-PUB-2023-030]}} \\
     {\tiny \color{gray} ATLAS Collaboration, \textbf{Submitted to JHEP} \href{https://arxiv.org/abs/2611.16347v1}{[arXiv:2611.16347]}}
 \end{frame}
 
@@ -41,7 +42,7 @@
     \end{itemize}
     {\tiny \color{gray} Ambrosio et al., \textbf{\href{https://doi.org/10.1007/JHEP03(2023)033}{JHEP 03 (2023) 033}} \href{https://arxiv.org/abs/2211.02058v2}{[arXiv:2211.02058]}} \\
     {\tiny \color{gray} Shmakov et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.12.5.178}{SciPost Phys. 12 (2022) 178}} \href{https://arxiv.org/abs/2106.03898v4}{[arXiv:2106.03898]}} \\
-     {\tiny \color{gray} Leigh et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.14.6.159}{SciPost Phys. 14 (2023) 159}} \href{https://arxiv.org/abs/2207.00664v7}{[arXiv:2207.00664]}} \\
+     {\tiny \color{gray} Leigh et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.14.6.159}{SciPost Phys. 14 (2023) 159}} \href{https://arxiv.org/abs/2207.00664v7}{[arXiv:2207.00664]}}
 \end{frame}
 
 \subsection{Unfolding}
@@ -67,7 +68,7 @@
         \item Background contributions don't need to be removed from the data, as they are fitted simultaneously with the signal.
         \item Helps constrain systematic uncertainties and allows combination of multiple channels.
     \end{itemize}
-    {\tiny \color{gray} M. Pinamonti for ATLAS, Quantum Observables for Collider Physics 2023 \textbf{\href{https://agenda.infn.it/event/34555/contributions/212423/}{(Indico)}}}
+    {\tiny \color{gray} M. Pinamonti for ATLAS, Quantum Observables for Collider Physics 2023 \href{https://agenda.infn.it/event/34555/contributions/212423/}{(Indico)}}
 
 \end{frame}
 
@@ -76,21 +77,29 @@
     \begin{itemize}
         \item ML methods can be used for unbinned unfolding. Two main approaches:
         \begin{itemize}
-            \item Discriminative: trains classifier to distinguish samples and uses classifier output to estimate likelihood ratio between them (OmniFold).
+            \item Discriminative: trains classifier to distinguish samples and uses classifier output to estimate likelihood ratio between them (e.g. OmniFold).
             \item Generative: trains model to learn probability distribution of truth-level data given reconstructed event.
         \end{itemize}
         \item Iterative methods reduce dependence on prior MC distribution, but can be computationally expensive and slow to converge.
-        \item Non-iterative methods can eliminate the need for iteration (AUSSIE), replaces iterative loop with a single pass to solve for the truth-level distribution. 
+        \item Non-iterative methods (e.g. AUSSIE) can eliminate the need for iteration, replacing the iterative loop with a single pass to solve for the truth-level distribution. 
     \end{itemize}
     {\tiny \color{gray} Andreassen et al., \textbf{\href{https://doi.org/10.1103/PhysRevLett.124.182001}{Phys. Rev. Lett. 124, 182001 (2020)}} \href{https://arxiv.org/abs/1911.09107v2}{[arXiv:1911.09107]}} \\
     {\tiny \color{gray} Ore et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.21.3.055}{SciPost Phys. 21, 055 (2026)}} \href{https://arxiv.org/abs/2602.24282v2}{[arXiv:2602.24282]}}
 \end{frame}
 
+\begin{frame}{ML in Unfolding}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.65\textwidth]{figures/omnifold.png}
+        \caption{Illustration of how OmniFold works, with the iterative procedure of reweighting the MC to match the data.}
+    \end{figure}
+    {\tiny \color{gray} Ore et al., \textbf{\href{https://doi.org/10.21468/SciPostPhys.21.3.055}{SciPost Phys. 21, 055 (2026)}} \href{https://arxiv.org/abs/2602.24282v2}{[arXiv:2602.24282]}}
+\end{frame}
 
 
 \section{Object- and Process-based Approaches}
 \begin{frame}{Object-based vs process-based approach}
-    Only differ in definition of signal regions. 
+    Differ in definition of signal regions. 
     \begin{block}{Object-based}
         \begin{itemize}
             \item Signal regions are cut purely on simple properties and counts, e.g. number of leptons, number of jets, number of b-jets, etc.
@@ -106,6 +115,23 @@
         \end{itemize}
     \end{block}
     {\tiny \color{gray} ATLAS Collaboration, \textbf{Submitted to JHEP} \href{https://arxiv.org/abs/2611.16347v1}{[arXiv:2611.16347]}}
+\end{frame}
+
+\begin{frame}
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\textwidth]{figures/tpx_eft.png}
+        \caption{Comparison of SM normalisation factors and $1\sigma$ uncertainties after data fit in OB and PB approaches.}
+    \end{figure}
+    {\tiny \color{gray} ATLAS Collaboration, \textbf{Submitted to JHEP} \href{https://arxiv.org/abs/2611.16347v1}{[arXiv:2611.16347]}}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Detector-level fit: Highest sensitivity and simple as long as bins are statistically independent, but harder to reinterpret.
+        \item Unfolding and PLU: Model-independent and reusable results, with PLU solving background subtraction issue.
+        \item Object- vs process-based: Object-based simpler to implement, but process-based gives better separation between processes.
+    \end{itemize}
 \end{frame}
 
 \end{document}
